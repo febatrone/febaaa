@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Design Agency Melbourne for Schools & NFPs | IGNITE®</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/65aa0ad5d0107e1557226d2e/661f63ba4c8721b8d46efdc5_ignite-bolt-icon_infrared_32x32.png">
+  <link rel="stylesheet" href="/src/style.css">
+  
+  <!-- CDNs for Animations and Interactive physics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+
+  <!-- SVG Icons symbols definitions -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="icon_arrow-right" viewBox="0 0 27 21">
+      <path fill="currentColor" d="M17.4819 20.5623L26.9771 10.3075L17.4819 0.0527344L15.431 1.91379L22.0776 8.97821H0.732422V11.6369H22.0776L15.431 18.7013L17.4819 20.5623Z"></path>
+    </symbol>
+    <symbol id="icon_external-arrow" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6 6v2h8.59L5 17.59L6.41 19L16 9.41V18h2V6z"></path>
+    </symbol>
+    <symbol id="icon_close" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"></path>
+    </symbol>
+  </svg>
+
+  <!-- Custom cursor tracker -->
+  <div class="cursor"></div>
+
+  <!-- Preloader Screen -->
+  <div class="home-loader_component">
+    <p class="home-loader_top-left">DESIGN</p>
+    <p class="home-loader_top-right">TECHNOLOGY</p>
+    <div class="home-loader_number-wrapper">
+      <div class="home-loader_number-text"><span class="home-loader_number">0</span>%</div>
+    </div>
+    <div class="home-loader_center-bolt-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 56 193" class="home-loader_center-bolt">
+        <path d="M2.60875 0.5L16.1823 90.3916H0L52.5308 192.5L38.8487 102.75H55.2329L2.60875 0.5Z" class="home-loader_center-bolt-path"></path>
+      </svg>
+    </div>
+    <p class="home-loader_bottom-left">IGNITE®</p>
+    <p class="home-loader_bottom-right">© 2006 - 2026</p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="nav_component">
+    <div class="nav_wrapper">
+      <div class="nav_logo-wrapper">
+        <a href="#" class="nav_logo-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 383 120" fill="none" class="nav_logo">
+            <!-- Letters start state -->
+            <path d="M30.1933 1.33215V117.738H0V1.33215H30.1933Z" fill="currentColor" class="nav_logo-start"></path>
+            <path d="M104.311 45.5924H75.0915V30.839C75.0915 27.1101 73.6305 24.8403 70.5462 24.8403C67.462 24.8403 66.001 27.1101 66.001 30.839V88.2313C66.001 91.9602 67.462 94.23 70.5462 94.23C73.6305 94.23 75.0915 91.9602 75.0915 88.2313V76.7204H70.2216V52.4016H104.311V117.738H76.5524V112.874C74.2798 116.279 69.5723 119.035 62.9167 119.035C47.4954 119.035 36.1323 108.335 36.1323 89.2041V31.0011C36.1323 12.3567 49.4434 0.0351562 70.8709 0.0351562C92.2984 0.0351562 104.311 12.3567 104.311 31.0011V45.5924Z" fill="currentColor" class="nav_logo-start"></path>
+            <path d="M137.439 63.7504H137.114L137.439 89.042V117.738H110.492V1.33215H138.413L150.912 50.294H151.237L150.912 25.1646V1.33215H177.859V117.738H152.535L137.439 63.7504Z" fill="currentColor" class="nav_logo-start"></path>
+            <path d="M214.558 1.33215V117.738H184.365V1.33215H214.558Z" fill="currentColor" class="nav_logo-start"></path>
+            <path d="M284.942 27.9207H267.248V117.738H237.055V27.9207H219.361V1.33215H284.942V27.9207Z" fill="currentColor" class="nav_logo-start"></path>
+            <path d="M289.784 1.33215H343.19V27.9207H319.003V44.6196H340.431V71.2082H319.003V91.1496H343.19V117.738H289.784V1.33215Z" fill="currentColor" class="nav_logo-start"></path>
+            <path d="M383 12.8179C383 20.1445 377.313 25.4833 370.319 25.4833C363.267 25.4833 357.58 20.1445 357.58 12.8179C357.58 5.49129 363.267 0.152517 370.319 0.152517C377.313 0.152517 383 5.49129 383 12.8179ZM380.839 12.8179C380.839 6.684 376.176 2.08356 370.319 2.08356C364.404 2.08356 359.741 6.684 359.741 12.8179C359.741 18.895 364.404 23.5523 370.319 23.5523C376.176 23.5523 380.839 18.895 380.839 12.8179ZM376.688 19.0086H372.48L370.034 14.8626H368.385V19.0086H364.575V6.22964H370.887C374.072 6.22964 376.062 7.64952 376.062 10.3757C376.062 12.3636 374.754 13.3291 373.503 13.897L376.688 19.0086ZM372.082 10.7165C372.082 9.75096 371.342 9.29659 370.319 9.29659H368.385V12.1364H370.319C371.342 12.1364 372.082 11.682 372.082 10.7165Z" fill="currentColor" class="nav_logo-start"></path>
+            <!-- Letters duplicate hover elements -->
+            <path d="M30.1933 1.33215V117.738H0V1.33215H30.1933Z" fill="currentColor" class="nav_logo-under"></path>
+            <path d="M104.311 45.5924H75.0915V30.839C75.0915 27.1101 73.6305 24.8403 70.5462 24.8403C67.462 24.8403 66.001 27.1101 66.001 30.839V88.2313C66.001 91.9602 67.462 94.23 70.5462 94.23C73.6305 94.23 75.0915 91.9602 75.0915 88.2313V76.7204H70.2216V52.4016H104.311V117.738H76.5524V112.874C74.2798 116.279 69.5723 119.035 62.9167 119.035C47.4954 119.035 36.1323 108.335 36.1323 89.2041V31.0011C36.1323 12.3567 49.4434 0.0351562 70.8709 0.0351562C92.2984 0.0351562 104.311 12.3567 104.311 31.0011V45.5924Z" fill="currentColor" class="nav_logo-under"></path>
+            <path d="M137.439 63.7504H137.114L137.439 89.042V117.738H110.492V1.33215H138.413L150.912 50.294H151.237L150.912 25.1646V1.33215H177.859V117.738H152.535L137.439 63.7504Z" fill="currentColor" class="nav_logo-under"></path>
+            <path d="M214.558 1.33215V117.738H184.365V1.33215H214.558Z" fill="currentColor" class="nav_logo-under"></path>
+            <path d="M284.942 27.9207H267.248V117.738H237.055V27.9207H219.361V1.33215H284.942V27.9207Z" fill="currentColor" class="nav_logo-under"></path>
+            <path d="M289.784 1.33215H343.19V27.9207H319.003V44.6196H340.431V71.2082H319.003V91.1496H343.19V117.738H289.784V1.33215Z" fill="currentColor" class="nav_logo-under"></path>
+            <path d="M383 12.8179C383 20.1445 377.313 25.4833 370.319 25.4833C363.267 25.4833 357.58 20.1445 357.58 12.8179C357.58 5.49129 363.267 0.152517 370.319 0.152517C377.313 0.152517 383 5.49129 383 12.8179ZM380.839 12.8179C380.839 6.684 376.176 2.08356 370.319 2.08356C364.404 2.08356 359.741 6.684 359.741 12.8179C359.741 18.895 364.404 23.5523 370.319 23.5523C376.176 23.5523 380.839 18.895 380.839 12.8179ZM376.688 19.0086H372.48L370.034 14.8626H368.385V19.0086H364.575V6.22964H370.887C374.072 6.22964 376.062 7.64952 376.062 10.3757C376.062 12.3636 374.754 13.3291 373.503 13.897L376.688 19.0086ZM372.082 10.7165C372.082 9.75096 371.342 9.29659 370.319 9.29659H368.385V12.1364H370.319C371.342 12.1364 372.082 11.682 372.082 10.7165Z" fill="currentColor" class="nav_logo-under"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="nav-right">
+        <div class="button_component">
+          <button class="button is-nav">Get Started <svg width="12" height="12"><use href="#icon_arrow-right"></use></svg></button>
+        </div>
+        <button class="menu-button" aria-expanded="false">
+          <div class="menu-button-text">
+            <p class="menu-open-label">Menu</p>
+            <p class="menu-close-label" style="color: var(--base-color-brand--ignite-red);">Close</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Navigation Drawer Overlay -->
+  <div class="nav_overlay">
+    <nav class="menu-inner">
+      <ul class="menu-list">
+        <li class="menu-list-item"><a href="#"><span class="eyebrow">01</span><span class="menu-link-heading">Home</span></a></li>
+        <li class="menu-list-item"><a href="#"><span class="eyebrow">02</span><span class="menu-link-heading">Capabilities</span></a></li>
+        <li class="menu-list-item"><a href="#"><span class="eyebrow">03</span><span class="menu-link-heading">Websites</span></a></li>
+        <li class="menu-list-item"><a href="#"><span class="eyebrow">04</span><span class="menu-link-heading">Blog</span></a></li>
+      </ul>
+      <div class="menu-inner_bottom">
+        <p>A culture of digital innovation and experimentation, for over 15 years.</p>
+        <p>© 2006 - 2026 IGNITE®</p>
+      </div>
+    </nav>
+  </div>
+
+  <main class="main-wrapper">
+
+    <!-- Hero Section -->
+    <section class="section-home-hero">
+      <div class="home-hero_content-wrapper">
+        <h2 class="home-hero_subtitle">IGNITE® IS A LEADING AUSTRALIAN WEB DESIGN AGENCY.</h2>
+        <h1 class="home-hero_title">
+          <span>Websites for Mission-Driven Organisations in </span>
+          <span class="home-hero_title-rotating-text-wrapper">
+            <span class="home-hero_title-rotating-text is-1">Future Tech.</span>
+            <span class="home-hero_title-rotating-text is-2">Education.</span>
+            <span class="home-hero_title-rotating-text is-3">Not-For-Profit.</span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Partner Logo Marquee -->
+      <div class="home-hero_marquee-wrapper">
+        <div class="home-hero_logo-marquee">
+          <div class="marquee_track">
+            <!-- Set of Logos (duplicated for smooth infinite scroll) -->
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/680865638396fad97fb9387b_ba-logo.svg" alt="BA Logo">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/6a0563a852cf066d8ed6fb75_6a0563a6b7daefdb6295e187_wesley-college-logo-maroon.png" alt="Wesley College">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/69eacf7cbe19bb8248519151_69eacf79ed89a712142d100a_navyLogo0_bf819dc6.png" alt="Melbourne Girls Grammar">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66cfd6e33144702977de46d9_ncslogo.svg" alt="Newstead Christian School">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66cfcf62003ff20fedd6794a_archipelago-logo%201.svg" alt="Archipelago">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66ac3417ab0331f61b297f08_urbis-logo.svg" alt="Urbis">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66ac2b3e99bf3da415431fc9_KRB.svg" alt="KRB">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66ac2b01d5ff37a6b1fed2f3_Fairtrade.svg" alt="Fairtrade">
+            
+            <!-- Duplicated logos for continuous loop -->
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/680865638396fad97fb9387b_ba-logo.svg" alt="BA Logo">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/6a0563a852cf066d8ed6fb75_6a0563a6b7daefdb6295e187_wesley-college-logo-maroon.png" alt="Wesley College">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/69eacf7cbe19bb8248519151_69eacf79ed89a712142d100a_navyLogo0_bf819dc6.png" alt="Melbourne Girls Grammar">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66cfd6e33144702977de46d9_ncslogo.svg" alt="Newstead Christian School">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66cfcf62003ff20fedd6794a_archipelago-logo%201.svg" alt="Archipelago">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66ac3417ab0331f61b297f08_urbis-logo.svg" alt="Urbis">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66ac2b3e99bf3da415431fc9_KRB.svg" alt="KRB">
+            <img src="https://cdn.prod.website-files.com/66260e4321c76d6302aa750c/66ac2b01d5ff37a6b1fed2f3_Fairtrade.svg" alt="Fairtrade">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Scrub Text + 3D Bolt Section -->
+    <section class="section_scrub-intro">
+      <div class="scrub-intro_grid">
+        <div class="scrub-intro_image-wrapper" id="three-container">
+          <!-- Three.js Canvas will render here -->
+        </div>
+        <div class="scrub-intro_content">
+          <p class="scrub-intro_paragraph" id="scrub-p1">
+            Your website looks like everyone else's, is frustrating users and slowly eroding your brand.
+          </p>
+          <p class="scrub-intro_paragraph" id="scrub-p2" style="font-size: var(--font-size-xlarge); font-weight: 600; color: var(--base-color-brand--ignite-red);">
+            Brutal.
+          </p>
+          <p class="scrub-intro_paragraph" id="scrub-p3">
+            For two decades, IGNITE® has elevated Australia's most ambitious schools and mission-driven organisations online.
+          </p>
+          <p class="scrub-intro_paragraph" id="scrub-p4" style="font-size: var(--font-size-large); font-weight: 500;">
+            Ready for your <span style="color: var(--base-color-brand--ignite-red);">Supercharged Digital™</span> reinvention?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section_featured-work">
+      <div class="featured-marquee">
+        <div class="featured-marquee_track">
+          <h3 class="featured-marquee_heading">recent websites.</h3>
+          <h3 class="featured-marquee_heading">recent websites.</h3>
+          <h3 class="featured-marquee_heading">recent websites.</h3>
+          <h3 class="featured-marquee_heading">recent websites.</h3>
+        </div>
+      </div>
+
+      <div class="projects-list">
+        <!-- Project 1 -->
+        <div class="project-item" data-video="https://player.vimeo.com/video/1192152929">
+          <h4 class="project-title">Wesley College Website</h4>
+          <span class="project-category">Education</span>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-item" data-video="https://player.vimeo.com/video/1184713072">
+          <h4 class="project-title">Korowa Website</h4>
+          <span class="project-category">Education</span>
+        </div>
+        <!-- Project 3 -->
+        <div class="project-item" data-video="https://player.vimeo.com/video/1156688437">
+          <h4 class="project-title">AMPLIFY Website</h4>
+          <span class="project-category">Not-For-Profit</span>
+        </div>
+        <!-- Project 4 -->
+        <div class="project-item" data-video="https://player.vimeo.com/video/1072423669">
+          <h4 class="project-title">Melbourne Girls Grammar</h4>
+          <span class="project-category">Education</span>
+        </div>
+        <!-- Project 5 -->
+        <div class="project-item" data-video="https://player.vimeo.com/video/1072393659">
+          <h4 class="project-title">Chargefox Website</h4>
+          <span class="project-category">Future Tech</span>
+        </div>
+      </div>
+
+      <!-- Hover preview box target -->
+      <div class="hover-preview-card">
+        <video id="preview-video" src="" muted loop playsinline></video>
+        <!-- Fallback image -->
+        <img id="preview-image" src="" alt="Project Preview" style="display: none;">
+      </div>
+    </section>
+
+    <!-- Interactive Sticky Delight Section (Physics, Confetti, visual CMS) -->
+    <div class="delight_section-wrapper" id="sticky-delight-container">
+      <div class="delight_sticky-wrapper">
+        
+        <!-- Step 1: Matter.js physics engine -->
+        <section class="section_delight_new is-active" id="delight-physics">
+          <div class="matter-canvas_wrapper">
+            <canvas id="matter-canvas-target" class="matter-canvas"></canvas>
+          </div>
+          <div class="delight_component">
+            <p class="text-style-subtitle">leads on autopilot</p>
+            <h3>Drive More Leads</h3>
+            <p>Our websites are not just a pretty face—they're your best salesperson. From attracting new prospects to nurturing loyal customers, we craft each touchpoint to maximise engagement.</p>
+          </div>
+        </section>
+
+        <!-- Step 2: Confetti canvas click target -->
+        <section class="section_delight_new" id="delight-confetti">
+          <canvas id="canvas-target" class="confetti-canvas"></canvas>
+          <div class="delight_component">
+            <p class="text-style-subtitle">user experience experts</p>
+            <h3>Delight Your Users</h3>
+            <p>Your website users are our total focus. We make large amounts of information easy to navigate, and complex systems easy to comprehend. Click anywhere to see UX delight in action.</p>
+          </div>
+        </section>
+
+        <!-- Step 3: CMS visuals visual edit text -->
+        <section class="section_delight_new" id="delight-cms">
+          <div class="delight_component">
+            <p class="text-style-subtitle">flexible CMS configurations</p>
+            <h3 contenteditable="plaintext-only" class="is-text-editable">Edit Effortlessly</h3>
+            <p>Say goodbye to back-end bewilderment, and make website content changes effortless in-house. Editing your website just became as easy as editing this heading.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <section class="section_team-feature">
+      <div class="team-feature_grid">
+        <div class="team-feature_heading-wrapper">
+          <h2 class="team-feature_heading">the team</h2>
+          <p style="margin-top: 1.5rem; opacity: 0.7;">You want a team of digital experts that lightens your load and saves you time. Meet your new partners. Our collective experience is at your disposal.</p>
+        </div>
+        <div class="team-feature_team-list">
+          
+          <div class="team-member-item">
+            <div class="team-member-header">
+              <span class="team-member-name">Anthony Wymond</span>
+              <span class="team-member-role">Founder & Creative Director</span>
+            </div>
+            <div class="team-member-details">
+              <p>Anthony leads the creative vision at IGNITE®, combining over two decades of design expertise with a passion for web development innovation.</p>
+            </div>
+          </div>
+
+          <div class="team-member-item">
+            <div class="team-member-header">
+              <span class="team-member-name">Sarah Jenkins</span>
+              <span class="team-member-role">Lead Webflow Developer</span>
+            </div>
+            <div class="team-member-details">
+              <p>Sarah translates high-fidelity design layouts into robust, modular, and optimized Webflow builds with clean styling conventions.</p>
+            </div>
+          </div>
+
+          <div class="team-member-item">
+            <div class="team-member-header">
+              <span class="team-member-name">Marcus Chen</span>
+              <span class="team-member-role">Director of Strategy</span>
+            </div>
+            <div class="team-member-details">
+              <p>Marcus specializes in crafting digital strategies that align brand communication and user experience goals with business outcomes.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews Section -->
+    <section class="section_reviews">
+      <div class="reviews_grid">
+        
+        <div class="reviews_card">
+          <p>"IGNITE® completely re-engineered our digital presence. The new website is fast, beautiful, and our conversion rate has tripled since launch."</p>
+          <span class="author">— Wesley College Marketing Team</span>
+        </div>
+
+        <div class="reviews_card">
+          <p>"Working with their team was an absolute pleasure. They took complex organizational structures and mapped them into an easy-to-use CMS interface."</p>
+          <span class="author">— AMPLIFY NFP Director</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="section_capabilities">
+      <h2>Capabilities</h2>
+      <div class="capabilities_grid">
+        <div class="capability-item">
+          <h4>Web Design</h4>
+          <p>Beautiful, premium user interface designs aligned with accessibility guidelines and brand identities.</p>
+        </div>
+        <div class="capability-item">
+          <h4>Vite & Webflow Dev</h4>
+          <p>Fast loading, SEO optimized, clean code development with advanced responsive systems.</p>
+        </div>
+        <div class="capability-item">
+          <h4>Creative Strategy</h4>
+          <p>Analyzing user behavior, mapping user journeys, and optimizing layouts for conversions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Next Page Transition -->
+    <footer class="footer_next-page_component">
+      <div class="footer-marquee">
+        <div class="footer-marquee_track">
+          <h3 class="footer-marquee_heading">GET STARTED.</h3>
+          <h3 class="footer-marquee_heading">GET STARTED.</h3>
+          <h3 class="footer-marquee_heading">GET STARTED.</h3>
+        </div>
+      </div>
+      <p style="opacity: 0.6; margin-top: 1rem;">Let's supercharge your digital presence.</p>
+      <div class="button_component" style="margin-top: 2rem;">
+        <a href="#" class="button">Contact Ignite Agency <svg width="12" height="12"><use href="#icon_arrow-right"></use></svg></a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
